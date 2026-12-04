@@ -2213,7 +2213,7 @@ The peptidoform ion modality's `var` carries one row per **peptidoform ion** —
     </tr>
     <tr>
       <th>Description</th>
-      <td>Experiment-wide q-value of the precursor (DIA-NN <code>Global.Q.Value</code>; Spectronaut <code>EG.Qvalue</code> at the experiment level). Per-run precursor q-values are matrices and belong to the <code>DEFERRED</code> typed score layers. See <a href="#var-feature-metadata">Per-feature confidence</a>.</td>
+      <td>Experiment-wide q-value of the precursor (DIA-NN <code>Global.Q.Value</code>). Per-run precursor q-values are matrices and belong to the <code>DEFERRED</code> typed score layers. See <a href="#var-feature-metadata">Per-feature confidence</a>.</td>
     </tr>
     <tr>
       <th>Annotator</th>
