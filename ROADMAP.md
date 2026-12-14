@@ -146,7 +146,7 @@ PSI process.
 | Role | Who | Owns |
 |---|---|---|
 | Specification editor | Lisa Boatner | Document and Process tracks; overall coherence. |
-| Quantification CV and CV access library | PSI-AI Quant Subgroup | The vocabulary release and the Python package the validator calls; its contract with the validator. |
+| Quantification CV and CV access library | PSI-AI Quant Subgroup (Ahmad) | The vocabulary release and the Python package the validator calls; its contract with the validator. |
 | Engine-side review | TBD | Feasibility of each MUST and SHOULD per engine; review of the Conformance chapter. |
 | Producers | msmu (BERTIS), apb2 (FGCZ), alphapepttools, proteopy maintainers | Example artifacts; implementation feedback; candidates for the Implementations page. |
 | Validator | TBD | The validator and core library; the Artifacts track's open build. |
