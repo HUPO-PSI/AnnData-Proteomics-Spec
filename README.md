@@ -1,4 +1,4 @@
-# psi_ai_quant_resources
+# AnnData-Proteomics-Spec
 
 Working repository of the HUPO-PSI AI Readiness Working Group, PSI-AI Quant Subgroup, for a
 PSI Recommendation on representing quantitative proteomics results in AnnData and MuData
@@ -20,13 +20,13 @@ Process; content, schemas and vocabulary terms may change. Feedback is welcome a
 ## How the work is organised
 
 Three parent issues, one per track, each with a checklist of child issues:
-[#4 Document](https://github.com/lmboat/psi_ai_quant_resources/issues/4),
-[#5 Artifacts](https://github.com/lmboat/psi_ai_quant_resources/issues/5),
-[#6 Process](https://github.com/lmboat/psi_ai_quant_resources/issues/6).
+[#4 Document](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/issues/4),
+[#5 Artifacts](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/issues/5),
+[#6 Process](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/issues/6).
 Take a child issue, not a track. Every issue carries a `plan`, `documentation` or
 `enhancement` label and sits in one of three milestones, Draft 1 freeze, EuBIC-MS hackathon,
 or Document Process submission; the
-[Milestones page](https://github.com/lmboat/psi_ai_quant_resources/milestones) is the
+[Milestones page](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/milestones) is the
 progress view. The roadmap states direction and changes only when the direction changes; the
 issues are the assignments.
 
