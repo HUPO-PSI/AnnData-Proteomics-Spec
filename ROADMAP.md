@@ -157,6 +157,7 @@ PSI process.
 
 ### Decided
 
+- [Sample metadata](./docs/decisions.md#sample-metadata) stays in the specification. Import SDRF-Proteomics metadata directly into `obs` and link the original SDRF file.
 - The schema reference tables are normative; prose chapters are informative.
 - The controlled vocabulary stays in OWL, authored in WebProtégé and released from
   PSI-Quant-CV. LinkML models the structure of the artifact, not the ontology.
@@ -174,7 +175,6 @@ PSI process.
 | Decision | Options | Owner | By |
 |---|---|---|---|
 | Document type and name | Recommendation (proposed) or MIAPE; keep "MIAPE-AnnData" as the title, rename, or keep it as the name of the core conformance class | subgroup | before the site scaffold is public |
-| Sample metadata columns in `obs` | Keep the SDRF-derived columns in the specification, or define the structural columns and delegate sample vocabulary to SDRF-Proteomics through the mapping rule | subgroup | before Draft 1 freeze |
 | Core versus profiles | Which modalities and designs are core; which are profiles | subgroup | with the Conformance chapter |
 | CV accession scheme | Prefix and IRI pattern; fixed by the first tag | subgroup with CV maintainers | before `v0.1.0` |
 | Specification license | CC-BY 4.0 (mzQC) or CC-BY-ND 4.0 (mzPeak) | editor with PSI editor | before the site is public |

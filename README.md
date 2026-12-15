@@ -17,6 +17,8 @@ Process; content, schemas and vocabulary terms may change. Feedback is welcome a
 | `schema/`, `examples/` | The LinkML structural schema with generated JSON Schema, and the example artifacts. Not yet started. |
 | [`.github/`](./.github) | Issue templates (bug report, feature request, documentation issue, work plan) and the pull request template. |
 
+The [decision log](./docs/decisions.md) records working-group decisions and links to the corresponding draft text.
+
 ## How the work is organised
 
 Three parent issues, one per track, each with a checklist of child issues:
