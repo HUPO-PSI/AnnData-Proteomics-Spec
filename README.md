@@ -12,7 +12,7 @@ Process; content, schemas and vocabulary terms may change. Feedback is welcome a
 | Path | What it is |
 |---|---|
 | [`ROADMAP.md`](./ROADMAP.md) | The direction: what is being built, why, the three work tracks, milestones, roles, and the decisions that are made and still open. Start here. |
-| [`schemas/miape-anndata/0.5.0/schema.md`](./schemas/miape-anndata/0.5.0/schema.md) | The MIAPE-AnnData schema, v0.5.0 Draft. The normative field-level core of the specification: matrix and layers, `obs`, `var` per modality, MuData composition, `varp` linkage, `uns` provenance, SDRF integration. |
+| [`schemas/anndata-proteomics/0.5.1/schema.md`](./schemas/anndata-proteomics/0.5.1/schema.md) | The AnnData-Proteomics schema, v0.5.1 Draft. The normative field-level core of the specification: matrix and layers, `obs`, `var` per modality, MuData composition, `varp` linkage, `uns` provenance, SDRF integration. |
 | `docs/` | The specification site: introduction, data model, schema reference, conformance, profiles. Not yet started. |
 | `schema/`, `examples/` | The LinkML structural schema with generated JSON Schema, and the example artifacts. Not yet started. |
 | [`.github/`](./.github) | Issue templates (bug report, feature request, documentation issue, work plan) and the pull request template. |
@@ -34,8 +34,8 @@ issues are the assignments.
 
 - Review comments and questions: open an issue in this repository. The "New issue" chooser
   offers the four templates.
-- Term requests for the Quantification controlled vocabulary: the
-  [PSI-Quant-CV](https://github.com/HUPO-PSI/PSI-Quant-CV) repository.
+- Term requests for the Quantification controlled vocabulary: open an issue here; accepted
+  terms are submitted to the [PSI-MS CV](https://github.com/HUPO-PSI/psi-ms-CV) by pull request.
 - Changes to the schema text are editorial patches in place while the document is a Draft;
   anything that changes a requirement is raised as an issue first.
 - Pull requests start from the template and link the issue they close.
