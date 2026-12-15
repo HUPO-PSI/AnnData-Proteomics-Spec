@@ -1,18 +1,18 @@
-# MIAPE-AnnData Schema
+# AnnData-Proteomics Schema
 
 Contact: lboatner@chanzuckerberg.com (Chan Zuckerberg Initiative; HUPO-PSI AI Readiness Working Group)
 
 Document Status: _Draft_ (first cut, 2026-11-17; see [Status of this draft](#status-of-this-draft))
 
-Version: 0.5.0
+Version: 0.5.1
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED" "MAY", and "OPTIONAL" in this document are to be interpreted as described in [BCP 14](https://tools.ietf.org/html/bcp14), [RFC2119](https://www.rfc-editor.org/rfc/rfc2119.txt), and [RFC8174](https://www.rfc-editor.org/rfc/rfc8174.txt) when, and only when, they appear in all capitals, as shown here.
 
 ## Schema versioning
 
-The MIAPE-AnnData schema version is based on [Semantic Versioning](https://semver.org/).
+The AnnData-Proteomics schema version is based on [Semantic Versioning](https://semver.org/).
 
-**Major version** is incremented when schema updates are incompatible with the AnnData data encoding or with downstream MIAPE-AnnData consumers. Examples include:
+**Major version** is incremented when schema updates are incompatible with the AnnData data encoding or with downstream AnnData-Proteomics consumers. Examples include:
   * Renaming metadata fields
   * Deprecating metadata fields
   * Changing the type or format of a metadata field
@@ -30,17 +30,17 @@ All changes are documented in the schema [Changelog](#appendix-a-changelog). Ver
 
 ## Background
 
-MIAPE-AnnData specifies the minimum information that a proteomics quantification dataset MUST carry when serialized as an [AnnData](https://anndata.readthedocs.io/en/latest) artifact, so that datasets produced by different search engines and analysis tools are mutually interpretable, tool-agnostic, and suitable for public deposition and cross-study integration.
+AnnData-Proteomics specifies the minimum information that a proteomics quantification dataset MUST carry when serialized as an [AnnData](https://anndata.readthedocs.io/en/latest) artifact, so that datasets produced by different search engines and analysis tools are mutually interpretable, tool-agnostic, and suitable for public deposition and cross-study integration.
 
 This document is maintained by the HUPO-PSI AI Readiness Working Group, Software Engineering Subgroup (the "PSI SWE Subgroup"). The subgroup represents the proteomics standards community and is the ongoing maintainer of this specification. Downstream consumers — including search-engine developers, scverse maintainers, and repository operators — adopt this specification; they do not author or maintain it.
 
-The schema was phased across minor versions, each adding a single new modality so that each ratification cycle is small and focused. v0.1.0 covered the **protein-group** modality; v0.2.0 added the bare-sequence **peptide** modality and the multi-modality `.h5mu` artifact shape; v0.3.0 added the **peptidoform** modality; v0.4.0 added the **site** modality and the **PTM-stoichiometry-adjustment** provenance pattern. **v0.5.0 (this version)** is the first cut written against what six current producers actually emit (alphapepttools, msmu, apb2, proteopy, QPX, protdata). It adds the **peptidoform ion** modality (precursor level, PSI-MS `peptidoform ion`), frees the grammar of every feature index and of the `obs` index while moving identity into normalized, validator-checkable columns, fixes what one `obs` row is for multiplexed and fractionated data, adopts the sdrf-pipelines channel-label vocabulary, binds the peptidoform string to ProForma 2.1, stores provenance as a single JSON string that survives HDF5, excludes decoy features from the canonical surface, and adds a per-feature `q_value`. The design record is `docs/designs/RFC-002-miape-anndata-v050-design.md` and ADR-005 … ADR-016 in `docs/DECISIONS.md` of the maintaining repository.
+The schema was phased across minor versions, each adding a single new modality so that each ratification cycle is small and focused. v0.1.0 covered the **protein-group** modality; v0.2.0 added the bare-sequence **peptide** modality and the multi-modality `.h5mu` artifact shape; v0.3.0 added the **peptidoform** modality; v0.4.0 added the **site** modality and the **PTM-stoichiometry-adjustment** provenance pattern. **v0.5.0** is the first cut written against what six current producers actually emit (alphapepttools, msmu, apb2, proteopy, QPX, protdata). It adds the **peptidoform ion** modality (precursor level, PSI-MS `peptidoform ion`), frees the grammar of every feature index and of the `obs` index while moving identity into normalized, validator-checkable columns, fixes what one `obs` row is for multiplexed and fractionated data, adopts the sdrf-pipelines channel-label vocabulary, binds the peptidoform string to ProForma 2.1, stores provenance as a single JSON string that survives HDF5, excludes decoy features from the canonical surface, and adds a per-feature `q_value`. The design record is `docs/designs/RFC-002-miape-anndata-v050-design.md` and ADR-005 … ADR-016 in `docs/DECISIONS.md` of the maintaining repository. **v0.5.1 (this version)** is an editorial patch of v0.5.0: it renames the schema from MIAPE-AnnData to AnnData-Proteomics and the `uns` key `miape_anndata_spec` to `anndata_proteomics_spec`; no requirement changes.
 
-Datasets often carry additional metadata beyond this specification. MIAPE-AnnData defines the minimum required surface; producers MAY preserve engine-native columns alongside the canonical MIAPE-AnnData columns.
+Datasets often carry additional metadata beyond this specification. AnnData-Proteomics defines the minimum required surface; producers MAY preserve engine-native columns alongside the canonical AnnData-Proteomics columns.
 
 ### Status of this draft
 
-This is the **first cut** of v0.5.0 (2026-11-17). It is complete for feature identity, observation identity, the matrix and layer rules, the `obs` metadata surface, the `uns` scalar fields, the provenance container, decoys and per-feature confidence. The following items are **deferred** to a second pass and are marked `DEFERRED` where they would appear in the text. Each will land as a SHOULD, a MAY or a loosening of an existing rule, by in-place patch of this Draft, so an artifact written against this cut remains valid:
+This is the **first cut** of v0.5.0 (2026-11-17), patched to v0.5.1 on 2026-12-15 (rename only; see Appendix A). It is complete for feature identity, observation identity, the matrix and layer rules, the `obs` metadata surface, the `uns` scalar fields, the provenance container, decoys and per-feature confidence. The following items are **deferred** to a second pass and are marked `DEFERRED` where they would appear in the text. Each will land as a SHOULD, a MAY or a loosening of an existing rule, by in-place patch of this Draft, so an artifact written against this cut remains valid:
 
 - Provenance step order and DAG edges (`id`, `inputs`); whether `step` stays.
 - The step-1 anchor and the recording of pre-`raw` operations (engine-side FDR, match-between-runs, engine normalisation, engine-side fraction aggregation).
@@ -81,21 +81,21 @@ This document is organized by:
 
 ## General Requirements
 
-**AnnData.** The canonical on-disk format for MIAPE-AnnData is HDF5-backed [AnnData](https://anndata.readthedocs.io/en/latest) as written by AnnData version 0.10.0 or greater. The on-disk format MUST conform to the [AnnData specification (v0.1.0)](https://anndata.readthedocs.io/en/latest/fileformat-prose.html#anndata-specification-v0-1-0).
+**AnnData.** The canonical on-disk format for AnnData-Proteomics is HDF5-backed [AnnData](https://anndata.readthedocs.io/en/latest) as written by AnnData version 0.10.0 or greater. The on-disk format MUST conform to the [AnnData specification (v0.1.0)](https://anndata.readthedocs.io/en/latest/fileformat-prose.html#anndata-specification-v0-1-0).
 
-**Modality.** A v0.5.0-compliant artifact MUST be either:
+**Modality.** A v0.5.1-compliant artifact MUST be either:
 1. A single `.h5ad` file containing **one** of the supported modalities. The value of `uns['level']` MUST be one of `"protein"`, `"peptide"`, `"peptidoform"`, `"peptidoform_ion"`, or `"site"`.
 2. A `.h5mu` file ([MuData specification](https://mudata.readthedocs.io/)) containing **two or more** modality keys drawn from `{"protein", "peptide", "peptidoform", "peptidoform_ion", "site"}`. The value of `mdata.uns['level']` MUST be `"multi"`, and the per-modality `mdata.mod['<level>'].uns['level']` MUST be the modality-specific value. Cross-modality feature linkage MUST be recorded per [`varp`](#varp-cross-modality-feature-linkage).
 
-The value of `uns['miape_anndata_spec']` (at the MuData level for multi-modality artifacts, at the AnnData level otherwise) MUST be `"0.5.0"`.
+The value of `uns['anndata_proteomics_spec']` (at the MuData level for multi-modality artifacts, at the AnnData level otherwise) MUST be `"0.5.1"`.
 
-**Reserved Names**. The names of metadata fields MUST NOT start with `"__"`. The names of the metadata fields specified by this schema are **reserved** for the purposes and specifications described in the schema. Producers MAY preserve engine-native column names as additional, non-reserved columns alongside the canonical MIAPE-AnnData columns; where a conflict exists between a canonical name and an engine-native name, the canonical name takes precedence.
+**Reserved Names**. The names of metadata fields MUST NOT start with `"__"`. The names of the metadata fields specified by this schema are **reserved** for the purposes and specifications described in the schema. Producers MAY preserve engine-native column names as additional, non-reserved columns alongside the canonical AnnData-Proteomics columns; where a conflict exists between a canonical name and an engine-native name, the canonical name takes precedence.
 
 **Unique Names**. The names of metadata fields in `obs` and `var` MUST be unique. Duplicate canonical-name columns are not allowed.
 
 **Redundant Metadata**. It is STRONGLY RECOMMENDED to avoid multiple metadata fields containing identical or similar information.
 
-**No Personal Identifiable Information (PII)**. Producers MUST NOT include direct personal identifiers (names, emails, contact information) in the metadata portions of a MIAPE-AnnData artifact. Subject-level identifiers MUST be limited to pseudonymous donor identifiers (`donor_id`).
+**No Personal Identifiable Information (PII)**. Producers MUST NOT include direct personal identifiers (names, emails, contact information) in the metadata portions of a AnnData-Proteomics artifact. Subject-level identifiers MUST be limited to pseudonymous donor identifiers (`donor_id`).
 
 **Decoy features.** A compliant artifact MUST NOT carry decoy (reversed, shuffled or knock-off) features in any `var` or in any matrix. The feature population of every modality is the identified population that passed the recorded filters. Decoy evidence used to compute or recompute error rates MAY be stored in `uns` under a producer-chosen key; it is outside the canonical surface and validators ignore it.
 
@@ -161,7 +161,7 @@ The `label` column uses a vocabulary that is not an ontology: the canonical chan
 
 The data stored in the `AnnData.X` data matrix is the primary quantification matrix of the artifact. Rows correspond to observations (indexed by `obs.assay_id` per [§obs](#obs-sample-metadata)). Columns correspond to features at the modality's level, indexed by the modality's `var` index — `var.protein_group` for the protein modality, `var.sequence` for peptide, `var.peptidoform` for peptidoform, `var.peptidoform_ion` for peptidoform ion, `var.site_id` for site (in `.h5mu` artifacts the active column index is determined by which `mdata.mod['<level>']` the matrix lives under).
 
-MIAPE-AnnData's matrix layer requirements are tailored to preserve the missing-value semantics that are central to proteomics data analysis:
+The AnnData-Proteomics matrix layer requirements are tailored to preserve the missing-value semantics that are central to proteomics data analysis:
 
 * `AnnData.X` MUST be a dense [`numpy.ndarray`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) of dtype `numpy.float32` or `numpy.float64`.
 * Missing values MUST be encoded as `numpy.nan`. Zero-imputed missing values are non-compliant; sparse encodings (CSR/CSC/COO) are non-compliant.
@@ -339,7 +339,7 @@ Producers MAY store additional, non-canonical layers under producer-chosen names
 
 ## `obs` (Sample Metadata)
 
-`obs` is a [`pandas.DataFrame`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html). **One row per quantification channel: one `label` within one acquisition (one `.raw` file / one MS run), or within one declared aggregate of acquisitions (the fractions or replicate injections of one sample that were quantified together).** For label-free data the channel is the acquisition itself. This is the granularity of an SDRF-Proteomics row, whose identity is the pair `(comment[data file], comment[label])`. Sample-level metadata (`sample_id`, `donor_id`, `biological_replicate`, `disease`, `organism`, etc.) is **duplicated across the rows of one biological sample**, which lets each channel be independently discoverable. Sample-level aggregation is a downstream analytical step; when performed inside the MIAPE pipeline it MUST be recorded as a `TransformationStep` in `uns.quantification_provenance`.
+`obs` is a [`pandas.DataFrame`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html). **One row per quantification channel: one `label` within one acquisition (one `.raw` file / one MS run), or within one declared aggregate of acquisitions (the fractions or replicate injections of one sample that were quantified together).** For label-free data the channel is the acquisition itself. This is the granularity of an SDRF-Proteomics row, whose identity is the pair `(comment[data file], comment[label])`. Sample-level metadata (`sample_id`, `donor_id`, `biological_replicate`, `disease`, `organism`, etc.) is **duplicated across the rows of one biological sample**, which lets each channel be independently discoverable. Sample-level aggregation is a downstream analytical step; when performed inside the producing pipeline it MUST be recorded as a `TransformationStep` in `uns.quantification_provenance`.
 
 Submitter columns carry CURIEs in `*_ontology_term_id` fields and are populated by the producer. System columns (the human-readable label fields paired with each CURIE column) are populated by validators after ontology lookup.
 
@@ -1102,7 +1102,7 @@ The polarity of this choice (channel-level vs. sample-level) is **fixed for rati
     </tr>
     <tr>
       <th>Description</th>
-      <td>Fraction identifier of the acquisition this row was quantified from. For an aggregated row the fraction identifiers of the member files, <code>;</code>-joined in the same order as <code>raw_file</code>. Required in the <code>ms-proteomics/1.1.0</code> SDRF template (<code>comment[fraction identifier]</code>, an integer, <code>1</code> for unfractionated data); MIAPE-AnnData specifies SHOULD here so that producers without the SDRF-side requirement (e.g. affinity-proteomics) remain compliant.</td>
+      <td>Fraction identifier of the acquisition this row was quantified from. For an aggregated row the fraction identifiers of the member files, <code>;</code>-joined in the same order as <code>raw_file</code>. Required in the <code>ms-proteomics/1.1.0</code> SDRF template (<code>comment[fraction identifier]</code>, an integer, <code>1</code> for unfractionated data); AnnData-Proteomics specifies SHOULD here so that producers without the SDRF-side requirement (e.g. affinity-proteomics) remain compliant.</td>
     </tr>
     <tr>
       <th>Annotator</th>
@@ -1146,7 +1146,7 @@ The polarity of this choice (channel-level vs. sample-level) is **fixed for rati
     </tr>
     <tr>
       <th>Description</th>
-      <td>Acquisition mode used to sample the mass spectrometer. Distinguishes data-dependent (DDA), data-independent (DIA), and targeted (PRM, SRM) acquisitions, which materially affect how downstream tools should handle the quantification. Required in the <code>ms-proteomics/1.1.0</code> SDRF template (<code>comment[proteomics data acquisition method]</code>); MIAPE-AnnData specifies SHOULD per the Derivation Principle since affinity-proteomics consumers do not need this column.</td>
+      <td>Acquisition mode used to sample the mass spectrometer. Distinguishes data-dependent (DDA), data-independent (DIA), and targeted (PRM, SRM) acquisitions, which materially affect how downstream tools should handle the quantification. Required in the <code>ms-proteomics/1.1.0</code> SDRF template (<code>comment[proteomics data acquisition method]</code>); AnnData-Proteomics specifies SHOULD per the Derivation Principle since affinity-proteomics consumers do not need this column.</td>
     </tr>
     <tr>
       <th>Annotator</th>
@@ -2552,7 +2552,7 @@ When an artifact carries quantifications at more than one modality level, it MUS
 
 ### Modality keys
 
-Modality keys in a MIAPE-AnnData v0.5.0 `.h5mu` MUST be drawn from the following enumerated set; producer-chosen keys are non-compliant.
+Modality keys in an AnnData-Proteomics v0.5.1 `.h5mu` MUST be drawn from the following enumerated set; producer-chosen keys are non-compliant.
 
 | Modality key | Modality |
 |---|---|
@@ -2572,7 +2572,7 @@ Per-modality `obs` DataFrames within a `.h5mu` MUST share the same index — `md
 
 The MuData-level `mdata.uns` MUST carry the dataset-wide provenance and version fields:
 
-* `mdata.uns['miape_anndata_spec']` — `"0.5.0"`.
+* `mdata.uns['anndata_proteomics_spec']` — `"0.5.1"`.
 * `mdata.uns['level']` — `"multi"`.
 * `mdata.uns['linkage_convention']` — see [`uns.linkage_convention`](#linkage_convention).
 * `mdata.uns['quantification_provenance']` — cross-modality operations (e.g. parsimony protein inference that produced both modalities from a shared PSM source) MUST be recorded here, as a JSON string per [`uns.quantification_provenance`](#quantification_provenance). Per-modality operations (e.g. log2-transforming the protein matrix specifically) are recorded in `mdata.mod['<level>'].uns['quantification_provenance']`.
@@ -2619,16 +2619,16 @@ A compliant `.h5mu` artifact SHOULD use convention 1 or 2. A declared key join a
 
 `uns` is a [`dict`](https://docs.python.org/3/library/stdtypes.html#mapping-types-dict) of dataset-level metadata. A compliant artifact MUST carry the fields below in `uns`.
 
-### miape_anndata_spec
+### anndata_proteomics_spec
 
 <table><tbody>
     <tr>
       <th>Key</th>
-      <td>miape_anndata_spec</td>
+      <td>anndata_proteomics_spec</td>
     </tr>
     <tr>
       <th>Description</th>
-      <td>Semantic version of the MIAPE-AnnData specification that this artifact claims compliance with. A v0.5.0-compliant artifact MUST set this to <code>"0.5.0"</code>. Profiles of this specification (subsets that relax named sections for a particular consumer) do not change this value; they carry their own version in their own documentation.</td>
+      <td>Semantic version of the AnnData-Proteomics specification that this artifact claims compliance with. A v0.5.1-compliant artifact MUST set this to <code>"0.5.1"</code>. Artifacts written before the rename carry the key <code>miape_anndata_spec</code> with the value <code>"0.5.0"</code>; validators SHOULD accept that key as equivalent for the 0.5 series and emit a WARNING. Profiles of this specification (subsets that relax named sections for a particular consumer) do not change this value; they carry their own version in their own documentation.</td>
     </tr>
     <tr>
       <th>Annotator</th>
@@ -2636,7 +2636,7 @@ A compliant `.h5mu` artifact SHOULD use convention 1 or 2. A declared key join a
     </tr>
     <tr>
       <th>Value</th>
-      <td><code>str</code>. Semver string. For artifacts produced under this version of the specification, the value MUST be <code>"0.5.0"</code>.</td>
+      <td><code>str</code>. Semver string. For artifacts produced under this version of the specification, the value MUST be <code>"0.5.1"</code>.</td>
     </tr>
 </tbody></table>
 <br>
@@ -3049,10 +3049,10 @@ The SDRF-Proteomics specification is maintained at [https://github.com/bigbio/pr
 The `obs` MUST / SHOULD / MAY classifications in this specification are **derived from the SDRF template stack** rather than chosen ad-hoc:
 
 - A column **required in the `base` or `sample-metadata` template** (inherited by every usable template) maps to `obs` **MUST**.
-- A column **required in a technology-layer template** such as `ms-proteomics/1.1.0` or `affinity-proteomics/1.0.0` maps to `obs` **SHOULD**, since not every MIAPE-AnnData consumer uses that technology. Field descriptions explicitly cite the requiring template.
+- A column **required in a technology-layer template** such as `ms-proteomics/1.1.0` or `affinity-proteomics/1.0.0` maps to `obs` **SHOULD**, since not every AnnData-Proteomics consumer uses that technology. Field descriptions explicitly cite the requiring template.
 - A column **required only in an organism- or context-layer template** (e.g. `human/1.1.0`, `clinical-metadata/1.0.0`) maps to a **conditional MUST** clause on the `obs` field's Annotator row — the field is MUST when the relevant organism / context applies, SHOULD otherwise. Example: `disease_ontology_term_id` is MUST when `organism_ontology_term_id == "NCBITaxon:9606"`.
 - A column **optional in all templates** maps to `obs` **MAY**.
-- An `obs` field **not present in any SDRF template** is **MIAPE-introduced** (e.g. QC outputs like `passed_qc`, validator-derived fields, instrument-log-derived fields like `injection_order`). These fields are explicitly labelled as schema-introduced in their descriptions.
+- An `obs` field **not present in any SDRF template** is **schema-introduced** (e.g. QC outputs like `passed_qc`, validator-derived fields, instrument-log-derived fields like `injection_order`). These fields are explicitly labelled as schema-introduced in their descriptions.
 
 ### Mapping rules
 
@@ -3060,7 +3060,7 @@ The `obs` MUST / SHOULD / MAY classifications in this specification are **derive
 2. **`characteristics[known term]` → canonical `obs` column** per the `CHARACTERISTICS_MAP` listed below.
 3. **`comment[known term]` → canonical `obs` column** per the `COMMENT_MAP` listed below.
 4. **`factor value[*]` → `obs.condition`,** pipe-joined alphabetically by factor term name.
-5. **Unknown columns** fall through to non-canonical `char_*` / `comment_*` prefixed columns and are not part of the canonical MIAPE-AnnData surface.
+5. **Unknown columns** fall through to non-canonical `char_*` / `comment_*` prefixed columns and are not part of the canonical AnnData-Proteomics surface.
 
 ### `CHARACTERISTICS_MAP` (informational)
 
@@ -3114,6 +3114,14 @@ Example: an SDRF declaring `factor value[treatment]=Drug` and `factor value[time
 
 > **How to read this changelog.** Each entry records what that version introduced *relative to its predecessor* at the time it was written. Because every version of this schema has remained `Document Status: _Draft_`, patches have been applied retroactively to each version's file rather than as patch-version bumps (the 2026-05-27 review-response patches; the v0.5.0 second pass will patch this file in place). Entries below therefore describe the version's original scope; where a later patch changed that content — for example the ProForma 2.1 → 2.0 rebinding recorded under v0.3.0, since reversed by v0.5.0 — the normative body of this document, not this changelog, is authoritative.
 
+### schema v0.5.1
+
+Editorial patch, 2026-12-15. Renames the schema; no requirement changes.
+
+* Changed: **name.** "MIAPE-AnnData" becomes "AnnData-Proteomics" throughout. The document is a PSI Recommendation, not a MIAPE module, and the new name matches the repository. The PSI MIAPE module names cited in the provenance section (MIAPE-MSI and siblings) are unchanged.
+* Changed: **`uns.miape_anndata_spec` renamed `uns.anndata_proteomics_spec`.** Value `"0.5.1"`. Validators SHOULD accept the old key with value `"0.5.0"` as equivalent for the 0.5 series and emit a WARNING.
+* Changed: path `schemas/miape-anndata/0.5.0/` becomes `schemas/anndata-proteomics/0.5.1/`.
+
 ### schema v0.5.0
 
 First cut, 2026-11-17. Written against six producers (alphapepttools, msmu, apb2, proteopy, QPX, protdata); design record RFC-002 and ADR-005 … ADR-016 in the maintaining repository. Versions 0.1.0–0.4.0 were internal; the renames below would have been major-version changes had they been released.
@@ -3166,7 +3174,7 @@ First cut, 2026-11-17. Written against six producers (alphapepttools, msmu, apb2
 ### schema v0.1.0
 
 * Initial release.
-* Specifies the protein-modality MIAPE-AnnData artifact: `X` shape, `layers` (raw, missingness_mask, log2, normalized, imputed, batch_corrected_observed, batch_corrected_all), `obs` (25 sample-level fields), `var` (9 protein-group fields), `uns` (10 dataset-level fields including `quantification_provenance` with nested `TransformationStep` schema).
+* Specifies the protein-modality AnnData-Proteomics artifact: `X` shape, `layers` (raw, missingness_mask, log2, normalized, imputed, batch_corrected_observed, batch_corrected_all), `obs` (25 sample-level fields), `var` (9 protein-group fields), `uns` (10 dataset-level fields including `quantification_provenance` with nested `TransformationStep` schema).
 * Establishes the CURIE-pair convention for ontology-bound metadata (`*_ontology_term_id` submitter-annotated; `*` human-readable system-annotated).
 * Establishes the dense-float-with-NaN missing-value convention; sparse encodings non-compliant; zero-imputed missing values non-compliant.
 * Establishes the `transformations` provenance chain anchored on `layers['raw']` and bound to Quantification CV terms.
@@ -3218,7 +3226,7 @@ adata.layers:
   imputed             (optional)
 
 adata.uns:
-  miape_anndata_spec      = "0.5.0"
+  anndata_proteomics_spec = "0.5.1"
   search_engine           = "fragpipe"
   search_engine_version   = "22.0"
   loader                  = "alphapepttools"
@@ -3267,7 +3275,7 @@ Note: the `QCMS:NNNNNNN` accessions above are illustrative placeholders. The PSI
 
 Throughout this specification **MIAPE-MSI** denotes the HUPO-PSI **Mass Spectrometry Informatics** module — Binz et al., *Nature Biotechnology* **26**, 862 (2008), "Guidelines for reporting the use of mass spectrometry informatics in proteomics" — which covers search engine, version, parameters, and identification thresholds. It does **not** denote mass-spectrometry *imaging*. The module list at [psidev.info/miape](https://www.psidev.info/miape) names MIAPE-MS, MIAPE-MSI, MIAPE-Quant, MIAPE-GE, MIAPE-GI, MIAPE-CC, and MIAPE-CE, none of which covers imaging; any future imaging profile MUST therefore be given a distinct name to avoid collision.
 
-Step 1 in the example above shows how MIAPE-MSI's identification-threshold reporting requirement is satisfied within MIAPE-AnnData. The protein-level FDR cutoff is recorded as a `TransformationStep` whose CV term identifies the operation (an FDR filter), whose `params` carry the threshold and decoy strategy, and whose `output_layer` is `"raw"` — meaning the protein groups present in `layers['raw']` are exactly those that passed the recorded FDR filter, and `var['q_value']` carries the per-group evidence that threshold was applied to. There is no separate `uns['fdr_threshold_*']` field; the `transformations` chain is the single source of truth for which operations produced the artifact's protein-group population.
+Step 1 in the example above shows how MIAPE-MSI's identification-threshold reporting requirement is satisfied within AnnData-Proteomics. The protein-level FDR cutoff is recorded as a `TransformationStep` whose CV term identifies the operation (an FDR filter), whose `params` carry the threshold and decoy strategy, and whose `output_layer` is `"raw"` — meaning the protein groups present in `layers['raw']` are exactly those that passed the recorded FDR filter, and `var['q_value']` carries the per-group evidence that threshold was applied to. There is no separate `uns['fdr_threshold_*']` field; the `transformations` chain is the single source of truth for which operations produced the artifact's protein-group population.
 
 The same pattern handles peptide-, precursor- and site-localization-threshold reporting in the other modalities.
 
@@ -3285,7 +3293,7 @@ mdata.mod['protein']:
   X: dense float32, shape (n_observations, n_protein_groups), NaN for missing
   layers: raw, log2, missingness_mask (per §`layers`)
   uns:
-    miape_anndata_spec = "0.5.0"
+    anndata_proteomics_spec = "0.5.1"
     level              = "protein"
     search_engine      = "fragpipe"
     search_engine_version = "22.0"
@@ -3316,7 +3324,7 @@ mdata.mod['peptide']:
   X: dense float32, shape (n_observations, n_peptides), NaN for missing
   layers: raw, log2, missingness_mask
   uns:
-    miape_anndata_spec = "0.5.0"
+    anndata_proteomics_spec = "0.5.1"
     level              = "peptide"
     search_engine      = "fragpipe"
     search_engine_version = "22.0"
@@ -3337,7 +3345,7 @@ mdata.obs:
     assay_ontology_term_id, assay (system), tissue_type
 
 mdata.uns:
-  miape_anndata_spec   = "0.5.0"
+  anndata_proteomics_spec = "0.5.1"
   level                = "multi"
   linkage_convention   = "mulink"
   loaded_at            = "2026-11-17"
@@ -3375,7 +3383,7 @@ mdata.mod['protein']:
   X: dense float32, shape (n_observations, n_protein_groups), NaN for missing
   layers: raw, log2, missingness_mask
   uns:
-    miape_anndata_spec = "0.5.0"
+    anndata_proteomics_spec = "0.5.1"
     level              = "protein"
     search_engine      = "fragpipe"
     search_engine_version = "22.0"
@@ -3449,7 +3457,7 @@ mdata.mod['site']:
     log_ratio             # log2(site / parent-protein) after PTM-stoichiometry adjustment
     missingness_mask
   uns:
-    miape_anndata_spec = "0.5.0"
+    anndata_proteomics_spec = "0.5.1"
     level              = "site"
     quantification_provenance = <JSON string>; decoded:
       {"transformations": [
@@ -3474,7 +3482,7 @@ mdata.obs:
     assay_ontology_term_id, assay (system), tissue_type
 
 mdata.uns:
-  miape_anndata_spec   = "0.5.0"
+  anndata_proteomics_spec = "0.5.1"
   level                = "multi"
   linkage_convention   = "mulink"
   loaded_at            = "2026-11-17"

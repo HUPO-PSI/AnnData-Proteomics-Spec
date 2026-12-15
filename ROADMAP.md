@@ -1,6 +1,6 @@
 # Roadmap: a PSI Recommendation for quantitative proteomics in AnnData
 
-**Status:** Draft for team review, 2026-11-18
+**Status:** Accepted by the subgroup, 2026-12-15 (draft for review 2026-11-18)
 **Owner:** Lisa Boatner (Chan Zuckerberg Initiative), HUPO-PSI AI Readiness Working Group, PSI-AI Quant Subgroup
 **Audience:** subgroup members and collaborators who will take tasks
 **Companion:** three parent issues in this repository, one per track, hold the task lists: [#4 Document](https://github.com/lmboat/psi_ai_quant_resources/issues/4), [#5 Artifacts](https://github.com/lmboat/psi_ai_quant_resources/issues/5), [#6 Process](https://github.com/lmboat/psi_ai_quant_resources/issues/6). This document is the direction; the issues are the assignments.
@@ -29,13 +29,13 @@ Recommendation that describes a data format, the process asks for the schema, th
 files produced in different laboratories, and a reference implementation. That requirement
 list is what defines our deliverables.
 
-| Component | What it is | Why it is needed | Where it lives | Status, Nov 2026 |
+| Component | What it is | Why it is needed | Where it lives | Status, Dec 2026 |
 |---|---|---|---|---|
-| Specification document | Prose specification: introduction, data model, schema reference, conformance, profiles. Published as a site, exported to DOCX and PDF for submission. | The document PSI reviews and ratifies. | this repository, `docs/` | The schema body exists as MIAPE-AnnData 0.5.0 (`schemas/`). The prose chapters are not started. |
-| Structural schema and core library | LinkML model with generated JSON Schema and Pydantic classes, packaged as an installable Python library with read, write and record-step helpers over `anndata` and `mudata`. | Machine-readable definition, and the library participants import at the hackathon to produce conformant objects. Generates the validator's structured checks and, later, the specification's field tables. | this repository, `schema/`; package location to be decided | Not started. |
-| Quantification CV release | A tagged OWL release of the Quantification controlled vocabulary. | Gives provenance terms their scientific meaning. The validator pins a release. | `HUPO-PSI/PSI-Quant-CV` | Live in WebProtégé. No release yet. |
+| Specification document | Prose specification: introduction, data model, schema reference, conformance, profiles. Published as a site, exported to DOCX and PDF for submission. | The document PSI reviews and ratifies. | this repository, `docs/` | The schema body exists as AnnData-Proteomics 0.5.1 (`schemas/`). The prose chapters are not started. |
+| Structural schema and core library | LinkML model with generated JSON Schema and Pydantic classes, packaged as an installable Python library with read, write and record-step helpers over `anndata` and `mudata`. | Machine-readable definition, and the library participants import at the hackathon to produce conformant objects. Generates the validator's structured checks and, later, the specification's field tables. | this repository, `schema/` (ADR-007) | Not started. |
+| Quantification CV terms | The Quantification controlled-vocabulary terms, merged into the PSI-MS CV by pull request with `MS:` accessions. | Gives provenance terms their scientific meaning. The validator pins a PSI-MS release. | `HUPO-PSI/psi-ms-CV` | Content frozen in WebProtégé. Pull request not yet opened. |
 | CV access library | Python package that loads a release, looks up terms, tests ancestry. | The validator's semantic checks and any downstream tool. | to be decided | In progress. |
-| Validator | CLI and library that validate artifacts, built on the core library and the CV access library. | The only way to demonstrate conformance. | to be decided | Not started; built at the hackathon. |
+| Validator | CLI and library that validate artifacts, built on the core library and the CV access library. | The only way to demonstrate conformance. | this repository (ADR-007) | Not started; built at the hackathon. |
 | Converters | Existing producer tools (APB2, msmu, alphapepttools and others) that turn search-engine output into artifacts. Not built by the subgroup. | Produce the instance files and show the specification can be implemented from the text alone. | the producers' repositories, linked from the Implementations page | Exist. Remaining: run their output through the validator and list them on the Implementations page. |
 | Example artifacts | Three instance files from different laboratories and practices, plus one invalid file per validator rule. | The three instance documents PSI asks for. The validator's test corpus. | this repository, `examples/` | Not started. |
 
@@ -60,7 +60,7 @@ library is a dependency of that package, not the package itself.
 - The EuBIC-MS hackathon at the end of January 2027 will harden the schema, build the
   validator, and validate the output of existing converters against this specification. It
   needs a frozen draft, not a finished standard.
-- The existing MIAPE-AnnData schema is not thrown away. It is the normative core of the
+- The existing AnnData-Proteomics schema is not thrown away. It is the normative core of the
   Recommendation, the chapter that defines every slot and column. The Recommendation wraps it
   with the chapters a reader needs to understand it and the artifacts PSI needs to ratify it.
 
@@ -96,7 +96,7 @@ Sequence and dependencies:
 
 ```mermaid
 flowchart LR
-  CV[CV release<br/>PSI-Quant-CV v0.1.0] --> API[CV access library]
+  CV[CV terms<br/>PSI-MS release] --> API[CV access library]
   CV --> VAL
   API --> VAL[Validator<br/>core library]
   LML[LinkML schema + core library<br/>models, read, write, record-step] --> VAL
@@ -104,8 +104,8 @@ flowchart LR
   VAL --> EX
 ```
 
-The CV release is the gate for everything semantic. Until it exists the validator can check
-structure and matrices but not whether a provenance term means what it claims. The LinkML
+The PSI-MS release that carries the Quantification terms is the gate for everything semantic.
+Until it exists the validator can check structure and matrices but not whether a provenance term means what it claims. The LinkML
 schema is the gate for everything generated. Converters are not built in this track: existing
 producer tools convert, and the validator judges their output. The validator is therefore the
 build that matters most here, and it stays independent of every converter so that compliance
@@ -133,8 +133,8 @@ PSI process.
 
 | When | Milestone | Evidence |
 |---|---|---|
-| November 2026 | Plan agreed. Site scaffolded. CV release `v0.1.0` tagged. | Parent issues filed and assigned. `mkdocs build` passes. Tag exists. |
-| Early December 2026 | **Draft 1 freeze:** specification, core library (LinkML schema, generated models, read and write helpers) and CV release pinned together. Editing stops. | Tags on this repository and PSI-Quant-CV; the core library installs and round-trips an example. |
+| November 2026 | Plan agreed. Site scaffolded. CV content frozen in WebProtégé. | Parent issues filed and assigned. `mkdocs build` passes. Term list frozen. |
+| 2026-12-31 | **Draft 1 freeze:** specification, core library (LinkML schema, generated models, read and write helpers) and CV terms pinned together. Editing stops. An internal gate for the subgroup; hackathon participants are unaffected. | Tag on this repository; the PSI-MS pull request opened; the core library installs and round-trips an example. |
 | December 2026 to January 2027 | Validator alpha. Three example artifacts. Existing converters run against the validator. | Validator passes the examples and fails each invalid file. |
 | End of January 2027 | EuBIC-MS hackathon hardens the schema and validator against Draft 1. | Output of at least two existing converters passes the validator. A triaged list of specification gaps. |
 | February to March 2027 | Draft 2 with hackathon feedback. Submission package assembled. | DOCX and PDF, examples, implementation, IP statement, cover letter. |
@@ -146,7 +146,7 @@ PSI process.
 | Role | Who | Owns |
 |---|---|---|
 | Specification editor | Lisa Boatner | Document and Process tracks; overall coherence. |
-| Quantification CV and CV access library | PSI-AI Quant Subgroup (Ahmad) | The vocabulary release and the Python package the validator calls; its contract with the validator. |
+| Quantification CV and CV access library | PSI-AI Quant Subgroup (Ahmad) | The vocabulary terms (the psi-ms-CV pull request) and the Python package the validator calls; its contract with the validator. |
 | Engine-side review | TBD | Feasibility of each MUST and SHOULD per engine; review of the Conformance chapter. |
 | Producers | msmu (BERTIS), apb2 (FGCZ), alphapepttools, proteopy maintainers | Example artifacts; implementation feedback; candidates for the Implementations page. |
 | Validator | TBD | The validator and core library; the Artifacts track's open build. |
@@ -158,43 +158,49 @@ PSI process.
 ### Decided
 
 - The schema reference tables are normative; prose chapters are informative.
-- The controlled vocabulary stays in OWL, authored in WebProtégé and released from
-  PSI-Quant-CV. LinkML models the structure of the artifact, not the ontology.
-- Provenance term accessions are constrained by pattern plus lookup against a pinned CV
-  release, not by an enumerated list, so new terms need a CV release and not a schema
+- The controlled vocabulary stays in OWL, authored in WebProtégé and submitted to the
+  PSI-MS CV (`HUPO-PSI/psi-ms-CV`) by pull request with `MS:` accessions; no separate
+  repository or release (ADR-006). LinkML models the structure of the artifact, not the
+  ontology.
+- Provenance term accessions are constrained by pattern plus lookup against a pinned PSI-MS
+  release, not by an enumerated list, so new terms need a PSI-MS release and not a schema
   release.
 - No in-house converter. Existing producer tools convert search-engine output. The subgroup
   builds and owns the schema and the validator, which stay independent of every converter.
   Compliance is a property of the object, checked by the validator, not inferred from which
   tool produced it. (Merged EuBIC-MS 2027 proposal, October 2026.)
-- Freeze before the hackathon; ratification after it.
+- Freeze before the hackathon; ratification after it. Draft 1 freeze is 2026-12-31, an
+  internal gate for the subgroup.
+- Authors: Lisa Boatner, Ahmad Lutfi and Tine Claeys. Additions by pull request, based on
+  contributions to the manuscript and the repository.
+- The three laboratories for the instance files are msmu (BERTIS), alphapepttools (MannLabs)
+  and APB (FGCZ); their developers test the conversions.
+- The validator and the core library live in this repository, not in a sibling (ADR-007).
+- The document is a PSI Recommendation, not a MIAPE module (ADR-001); the schema is named
+  AnnData-Proteomics, a working title until the subgroup picks a final name (ADR-002).
+- SDRF-derived `obs` columns stay in the specification as a direct import of the
+  SDRF-Proteomics elements, with a link to the SDRF file (ADR-003).
+- Core is a single-modality protein `.h5ad`; the other modalities and the multi-modality
+  `.h5mu` are profiles (ADR-004).
+- The specification text is licensed CC-BY 4.0 (ADR-005).
 
 ### Open, with owner and deadline
 
-| Decision | Options | Owner | By |
-|---|---|---|---|
-| Document type and name | Recommendation (proposed) or MIAPE; keep "MIAPE-AnnData" as the title, rename, or keep it as the name of the core conformance class | subgroup | before the site scaffold is public |
-| Sample metadata columns in `obs` | Keep the SDRF-derived columns in the specification, or define the structural columns and delegate sample vocabulary to SDRF-Proteomics through the mapping rule | subgroup | before Draft 1 freeze |
-| Core versus profiles | Which modalities and designs are core; which are profiles | subgroup | with the Conformance chapter |
-| CV accession scheme | Prefix and IRI pattern; fixed by the first tag | subgroup with CV maintainers | before `v0.1.0` |
-| Specification license | CC-BY 4.0 (mzQC) or CC-BY-ND 4.0 (mzPeak) | editor with PSI editor | before the site is public |
-| Authors and editors | Six or fewer, with contributors listed separately | editor | before Draft 1 freeze |
-| Three laboratories | Who provides the instance files, and which practices they cover | editor | by the hackathon |
-| Code repository | Validator in this repository or in a sibling | subgroup | before validator work starts |
+None at present. A new open decision is added here with its options, owner and deadline.
 
 ## How work is tracked
 
 - This roadmap states direction. It changes only when the direction changes.
 - Three parent issues, one per track, each hold a checklist of child issues. Child issues are
   the unit of assignment and change weekly.
-- A decision that is the working group's is recorded in a decision log when made and linked
-  from the specification's home page.
+- A decision that is the working group's is recorded in the decision log (`docs/decisions.md`)
+  when made and linked from the specification's home page.
 
 ## Definition of done
 
 **Draft 1, December 2026.** The site builds with all chapters present. The LinkML schema
 generates without error and the core library installs and round-trips an example artifact.
-The CV release is tagged and pinned. Structural and matrix checks of the validator run; the
+The psi-ms-CV pull request is opened and the PSI-MS release to pin is named. Structural and matrix checks of the validator run; the
 semantic checks and the full CLI are hackathon work.
 
 **Submission, 2027.** Editable document plus PDF. Three example artifacts from different
