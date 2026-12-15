@@ -13,7 +13,7 @@ Process; content, schemas and vocabulary terms may change. Feedback is welcome a
 |---|---|
 | [`ROADMAP.md`](./ROADMAP.md) | The direction: what is being built, why, the three work tracks, milestones, roles, and the decisions that are made and still open. Start here. |
 | [`schemas/miape-anndata/0.5.0/schema.md`](./schemas/miape-anndata/0.5.0/schema.md) | The MIAPE-AnnData schema, v0.5.0 Draft. The normative field-level core of the specification: matrix and layers, `obs`, `var` per modality, MuData composition, `varp` linkage, `uns` provenance, SDRF integration. |
-| [Next draft](./schemas/anndata-proteomics/next/) | Proposed schema-reference sections under review. Start with [composing specifications](./schemas/anndata-proteomics/next/composition.md) for the core, level extensions and validation. |
+| [Next draft](./schemas/anndata-proteomics/next/) | Proposed schema-reference sections under review. Start with [composing specifications](./schemas/anndata-proteomics/next/composition.md) for the core and optional extensions within each selected modality. |
 | `docs/` | The specification site: introduction, data model, schema reference, conformance, profiles. Not yet started. |
 | `schema/`, `examples/` | The LinkML structural schema with generated JSON Schema, and the example artifacts. Not yet started. |
 | [`.github/`](./.github) | Issue templates (bug report, feature request, documentation issue, work plan) and the pull request template. |
