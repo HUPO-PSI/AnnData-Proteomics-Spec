@@ -17,16 +17,6 @@ A column of `X` represents a peptidoform in one charge state. Its sequence and c
 
 An ion-only file needs no parent modality. In MuData, use the keys above for the corresponding relationships in the [feature linkage](../../miape-anndata/0.5.0/schema.md#varp-cross-modality-feature-linkage). Preserve the distinction between an unassigned ion and a broken reference to a group.
 
-### Optional FASTA annotations
-
-| `var` field | Requirement | Value |
-| --- | --- | --- |
-| `gene_name` | MAY | Gene name from the matched FASTA entry |
-| `protein_description` | MAY | Protein description from the FASTA header |
-| `protein_organism` | MAY | Source organism from the FASTA header |
-
-Each cell is a string or null. If several accessions match and a single value cannot be assigned unambiguously, leave that cell null. The organism here describes the matched sequence. Sample organism belongs in `obs`.
-
 ## Quantity and observation-level measurements
 
 The [matrix rules](../../miape-anndata/0.5.0/schema.md#x-matrix-layers) apply. Each layer below MUST be a dense float32 or float64 matrix in the same observation and precursor order as `X`. Use `NaN` for missing values. A missing score does not imply a missing intensity.
@@ -76,4 +66,4 @@ The reader and engine comparison in #26 supports requiring the bare sequence and
 | `layers["raw"]` | `layers["intensity"]`, the name most readers already use |
 | `var["q_value"]`, `var["n_psms"]`, `var["detection_rate"]`, `var["is_unique"]` | Removed from the precursor requirements. Producers MAY retain these as additional annotations. No per-run value can be inferred from these summaries. |
 
-The key columns keep their 0.5.0 names, `peptidoform_ion` and `protein_group`. New names follow the snake_case of 0.5.0: the per-run layers `q_value`, `pep` and `retention_time` match `var["q_value"]`, and the FASTA columns match the protein modality's `gene_name` and `protein_description`. Readers of 0.5.0 continue to use that version's names. Other modalities retain their existing field names and requirements.
+The key columns keep their 0.5.0 names, `peptidoform_ion` and `protein_group`. New names follow the snake_case of 0.5.0: the per-run layers `q_value`, `pep` and `retention_time` match `var["q_value"]`. FASTA annotations are a separate set and not part of this modality. Readers of 0.5.0 continue to use that version's names. Other modalities retain their existing field names and requirements.
