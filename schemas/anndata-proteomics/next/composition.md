@@ -17,11 +17,16 @@ Each selected modality requires its own core; the extensions are suggestions tha
   - q-value per protein group and run (layer)
   - Experiment-wide q-value per protein group (var)
   - Number of distinct peptides per protein group across the experiment (var)
-- **Annotation** of each group member, from a UniProt FASTA search
-  - UniProt accession (var)
-  - Entry name (UniProt ID) (var)
-  - Gene name (`GN`) (var)
-  - Protein description (var)
+- **Annotation**, from a UniProt FASTA search
+  - UniProt accessions of the group members (var)
+  - Entry names (UniProt IDs), aligned with the accessions (var)
+  - Gene names (`GN`), aligned with the accessions (var)
+  - Protein descriptions, aligned with the accessions (var)
+  - Accession of the leading protein (var)
+  - Gene name of the leading protein (var)
+  - Description of the leading protein (var)
+
+A protein group has several members, so its annotations come in two forms: an aligned field holds one value per member, `;`-joined, in the same order and count as the accessions; a leading field holds the single value of the leading protein.
 
 ### Peptides (`peptide`)
 
